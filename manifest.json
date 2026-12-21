@@ -1,12 +1,12 @@
 {
-  "name": "Vinicius Medrado — Automation Workspace",
+  "name": "Vinicius Medrado — Data & Automation Engineer",
   "short_name": "Vinicius Medrado",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#090d12",
-  "theme_color": "#090d12",
-  "description": "Portfólio de Vinicius Medrado — dados, automação, integrações e sistemas.",
+  "background_color": "#0b2f20",
+  "theme_color": "#0b2f20",
+  "description": "Portfólio de Vinicius Medrado — automação, dados, integrações e sistemas.",
   "icons": [
     {
       "src": "icon-192.png",
