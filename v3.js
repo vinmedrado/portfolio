@@ -137,9 +137,9 @@ function palette(light){
 }
 palette(false);try{palette(localStorage.getItem('vm-mode')==='light')}catch{}
 theme.onclick=()=>{palette(!document.body.classList.contains('light'));try{localStorage.setItem('vm-mode',document.body.classList.contains('light')?'light':'dark')}catch{}};
-$('.mono').after(theme);document.body.append(topButton);
+$('.nav').prepend(theme);document.body.append(topButton);
 topButton.setAttribute('aria-label',tr('Voltar ao topo','Back to top','Volver arriba'));
-topButton.onclick=()=>{window.scrollTo({top:0,behavior:RM?'instant':'smooth'});$('.mono').focus({preventScroll:true})};
+topButton.onclick=()=>{window.scrollTo({top:0,behavior:RM?'instant':'smooth'});theme.focus({preventScroll:true})};
 let jump=node('button','jump','↓');jump.setAttribute('aria-label',tr('Ver projetos','View projects','Ver proyectos'));jump.onclick=()=>$('#resultados').scrollIntoView({behavior:RM?'instant':'smooth'});$('.hero').append(jump);
 let last=0,offset=0,pausedUntil=0;
 function moveTape(t){

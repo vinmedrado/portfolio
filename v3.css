@@ -425,3 +425,73 @@ footer .w{justify-content:flex-start;gap:16px}footer strong{font-size:22px;lette
 .returnBadge span:last-child{top:auto;bottom:4%;font-size:1.56em}
 .scanBadge{width:82%;left:9%;top:20%}.scanBadge svg{display:block;width:100%}.scanBadge span{font-size:1.33em}
 .badgeBack button:focus-visible,.rotor .idc:focus-visible{outline:2px solid #98c000}
+
+/* Portrait pass */
+.badge .lan i{background:repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 3px),linear-gradient(90deg,#001b17,#125848 55%,#00271f);border:1px solid #83c8a457;box-shadow:inset 0 0 4px #00181388,0 3px 5px #00150e33}
+.badge .lan b{font-weight:700;color:#e2f7ed;letter-spacing:.18em}
+.badge .hw{width:calc(var(--bw)*.19);filter:drop-shadow(0 2px 2px #001e1966)}
+.badge .hinge{margin-top:calc(var(--bw)*-.109)}
+.rotor button.idc,.rotor .badgeBack{border-radius:1.18em;box-shadow:0 .25em .5em #00171250,0 1.9em 3.4em -.7em #001a14a1;background:#f8f7ed;color:#073a31}
+.rotor button.idc{background:linear-gradient(180deg,#00392f 0%,#00281f 72%,#faf9f1 72%)}
+.rotor button.idc .ph{inset:12% 0 auto;width:100%;height:60%;object-fit:cover;object-position:50% 55%;border:none;border-radius:0;box-shadow:none;pointer-events:none}
+.rotor .idc .vmid{top:2.6%;left:7%;font:900 1.65em/1 var(--it);letter-spacing:-.07em;color:#e0fb86}
+.rotor .idc .slot,.badgeBack .slot{top:1.25em;width:4.6em;height:.82em;margin-left:-2.3em;background:#001b14;box-shadow:0 .1em .15em #cde7cd55,inset 0 .18em .25em #000a}
+.rotor .idc .holo{display:none}
+.rotor button.idc:before{background:linear-gradient(118deg,transparent 10%,#fff2 24%,transparent 38%);opacity:.66;inset:0}
+.rotor button.idc:after,.rotor .badgeBack:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff55,inset 0 -2px 2px #002a2417}
+.rotor .idc strong,.rotor .idc .position{left:7%;width:86%;text-align:left}
+.rotor .idc strong{top:76%;font-size:2.03em;letter-spacing:-.055em;font-weight:850}
+.rotor .idc .position{top:85%;font-size:1.25em;font-weight:580;letter-spacing:-.01em;line-height:1.12;color:#375b50;text-wrap:balance}
+.rotor .idc .turnHint{inset:1.9% 6% auto auto;width:2.36em;height:2.36em;background:none;color:#f7fff8;font-size:1em;transition:transform .35s}
+.turnHint svg{width:100%;height:100%;display:block}
+.idc:hover .turnHint{transform:rotate(-35deg)}
+.rotor .badgeBack{background:linear-gradient(#00392f 0 20%,#faf9f1 20%)}
+.returnBadge b{color:#e0fb86;top:9%;font-size:1.95em}
+.badgeBack .scanBadge{top:21%;width:80%;left:10%}
+.scanBadge svg{border-radius:.9em}
+.badgeBack .returnBadge span:last-child{font-size:1.42em;bottom:3%;color:#40635a}
+@media(max-width:820px){.badge .lan b{letter-spacing:.08em}.rotor .idc .position{font-weight:650}}
+
+/* Woven lanyard */
+.badge .lan{height:clamp(151px,21svh,194px);--strap:clamp(22px,1.9vw,29px)}
+.badge .lan i{width:var(--strap);margin-left:calc(var(--strap)/-2);height:160%;border:1px solid #cfeee055;background:repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 3px),linear-gradient(90deg,#002d22,#11654e 48%,#00382b);box-shadow:0 3px 6px #00150e44,inset 0 0 4px #00181388}
+.badge .lan i:first-child{transform:rotate(-28deg)}
+.badge .lan i:nth-child(2){transform:rotate(28deg)}
+.lan i svg{position:absolute;bottom:15px;left:0;width:100%;height:85px;fill:white;font-family:var(--it);font-weight:800}
+.badge .hw{position:relative;z-index:4;margin-top:-7px}
+@media(min-width:821px) and (max-height:710px){.hero .badge{--bw:clamp(120px,21svh,148px)}}
+@media(max-width:820px){
+.hero .badge{top:calc(78px + 17vw);--bw:clamp(78px,21vw,118px)}
+.badge .lan{height:clamp(84px,20vw,110px);--strap:clamp(16px,4vw,20px)}
+.badge .lan i{height:110%}
+.badge .lan i:first-child{transform:rotate(-22deg)}
+.badge .lan i:nth-child(2){transform:rotate(22deg)}
+.lan i svg{bottom:11px;height:66px}
+.hero .txt{min-height:0}
+.hero .txt .pills{margin-top:max(12px,calc(18vw - 42px))}
+}
+@media(min-width:500px) and (max-width:820px){.hero .txt .pills{max-width:65%}.hero .fan{margin-top:54px}}
+
+/* Circular portrait and green credential */
+.rotor button.idc{
+ background:radial-gradient(ellipse 48% 26% at 96% 115%,#168660 0%,#066047 98%,transparent 100%),linear-gradient(160deg,#002e23 38%,#004333 68%,#005541);
+ border-radius:.95em;color:#f6fff9;text-align:left
+}
+.rotor .idc .crest{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rotor button.idc .ph{
+ top:12%;left:25%;width:50%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center;
+ border:.25em solid #003327;border-radius:50%;box-shadow:0 0 0 .12em #cfeee055,0 .55em 1em #001c1245
+}
+.rotor .idc .slot{z-index:2;top:1em;background:#001d16}
+.rotor .idc .vmid{display:none}
+.rotor .idc strong,.rotor .idc .position{left:9%;width:84%;text-align:left;line-height:1.13}
+.rotor .idc strong{top:53%;font-size:1.91em;letter-spacing:-.04em;font-weight:800;color:#fff}
+.rotor .idc .position{top:62%;font-size:1.25em;font-weight:500;letter-spacing:0;color:#cfeee0}
+.rotor .idc .credential{position:absolute;top:77%;left:9%;display:block;font-size:1.1em;letter-spacing:.04em;font-weight:700;line-height:1.2;color:#e6ff78;padding:.46em .83em;border:1px solid #cfeee085;border-radius:2em}
+.rotor .idc .turnHint{inset:auto 7% 4.5% auto;font-size:.92em;color:white}
+.rotor button.idc:before{opacity:.32}
+@media(max-width:820px){.rotor .idc .credential{font-size:1.19em}.rotor .idc .position{font-size:1.34em}}
+
+.rotor button.idc:after{box-shadow:inset 0 0 0 1px #cfeee077}.rotor .idc .turnHint{color:#e6ff78}.rotor .badgeBack{background:linear-gradient(#003627 0 20%,#eaf8f1 20%)}
+
+.nav .mode{margin-left:0;margin-right:auto}
