@@ -153,17 +153,6 @@ tape.addEventListener('touchstart',()=>pausedUntil=Infinity,{passive:true});
 ['touchend','touchcancel'].forEach(n=>tape.addEventListener(n,()=>pausedUntil=performance.now()+2500,{passive:true}));
 if(!RM)requestAnimationFrame(moveTape);
 const card=$('.badge .idc'),dialog=$('#profileQR');
-const flip=node('button','reverse',tr('Virar crachá','Flip badge','Girar credencial'));
-const back=node('div','reverseInfo');back.hidden=true;
-back.append(node('strong','','Vinicius Medrado'),node('p','',card.querySelector('.position').textContent),node('p','','Santo André · SP · Brasil'),node('p','','Python · SQL · FastAPI'),node('p','','vinicius.medrado@outlook.com'));
-dialog.append(back,flip);
-flip.onclick=()=>{
- back.hidden=!back.hidden;
- dialog.classList.toggle('flipped',!back.hidden);
- flip.textContent=back.hidden?tr('Virar crachá','Flip badge','Girar credencial'):tr('Exibir QR Code','Show QR code','Ver código QR');
- if(!RM)dialog.animate([{transform:'rotateY(75deg)'},{transform:'rotateY(0)'}],{duration:330})
-};
-dialog.addEventListener('close',()=>{if(!back.hidden)flip.click()});
 card.addEventListener('pointermove',e=>{if(!RM){let r=card.getBoundingClientRect();card.style.setProperty('--shine',Math.round((e.clientX-r.left)*100/r.width)+'%')}});
 
 if(tk&&C.length){fill(0);nx.onclick=function(){go(ci+1)};pv.onclick=function(){go(ci-1)};const preview=$('.view');
@@ -185,10 +174,10 @@ an($('.wm'),[{opacity:0,transform:'translateY(60px)',clipPath:'inset(100% 0 0 0)
 an($('.sc'),[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:900,delay:1050,easing:'cubic-bezier(.5,0,.3,1)'});
 var b=$('.badge'),d=an(b,[{opacity:0,transform:'translateY(-120%) rotate(8deg)'},{transform:'translateY(0) rotate(-3deg)',offset:.6},{transform:'rotate(1.6deg)',offset:.8},{opacity:1,transform:'rotate(0)'}],{duration:1500,delay:700});
 var ang=0,vel=0,lt=0,run=false;
-var card=b.querySelector('.idc'),dialog=$('#profileQR'),drag=null,moved=false;
+var card=b.querySelector('.hinge'),dialog=$('#profileQR'),drag=null,moved=false;
 card.addEventListener('pointerdown',function(e){
  if(!e.isPrimary||e.button!==0)return;
- moved=false;drag={id:e.pointerId,x:e.clientX,angle:ang};card.setPointerCapture(e.pointerId);
+ moved=false;drag={id:e.pointerId,x:e.clientX,angle:ang};e.target.closest('button').setPointerCapture(e.pointerId);
 });
 card.addEventListener('pointermove',function(e){
  if(!drag||drag.id!==e.pointerId)return;
@@ -200,7 +189,11 @@ card.addEventListener('pointermove',function(e){
 card.addEventListener('lostpointercapture',function(){drag=null});
 card.addEventListener('click',function(e){
  if(moved&&e.detail){moved=false;return}
- if(!dialog.open)dialog.showModal();
+ if(e.target.closest('.scanBadge')){if(!dialog.open)dialog.showModal();return}
+ const rear=card.classList.toggle('turned');
+ const front=card.querySelector('.idc'),back=card.querySelector('.badgeBack');
+ front.inert=rear;back.inert=!rear;
+ if(!e.detail)(rear?card.querySelector('.returnBadge'):front).focus({preventScroll:true});
 });
 dialog.addEventListener('click',function(e){
  var r=dialog.getBoundingClientRect();
@@ -222,7 +215,7 @@ if(!RM&&FINE)all('.tag,.pill,.cb').forEach(function(el){var t=el.classList.conta
 all('h2.big').forEach(function(h){h.innerHTML='<span class="hi"><span>'+h.textContent+'</span></span>';h.classList.add('rh')});
 all('.log-entry').forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i*90)+'ms'});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});all('.rv,.rh').forEach(function(el){io.observe(el)});
-all('[data-n]').forEach(function(el){var to=+el.dataset.n,pre=el.dataset.p||'',suf=el.dataset.s||'',i=0;var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();if(RM){el.textContent=pre+to.toLocaleString(document.documentElement.lang)+suf;return}var k=setInterval(function(){i+=Math.max(1,Math.ceil(to/30));if(i>=to){i=to;clearInterval(k)}el.textContent=pre+i.toLocaleString(document.documentElement.lang)+suf},35)}});o.observe(el)});
+
 /* menu mobile */
 var bg=$('.bg'),mn=$('#menu');function tgl(o){mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);mn.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''}
 if(bg){bg.onclick=function(){tgl(!mn.classList.contains('open'))};mn.addEventListener('click',function(e){if(e.target.closest('a'))tgl(false)});addEventListener('keydown',function(e){if(e.key==='Escape')tgl(false)})}

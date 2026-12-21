@@ -411,3 +411,17 @@ footer .w{justify-content:flex-start;gap:16px}footer strong{font-size:22px;lette
 .log-entry,.skillGrid .sk{padding:16px}.ct p{font-size:16px}
 .largeShot.dgm{min-height:440px}.sheet.wide .story{padding:36px 12px 14px}
 }
+.hinge{perspective:850px;pointer-events:auto;touch-action:pan-y;user-select:none;margin-top:calc(var(--bw)*-.085)}
+.rotor{position:relative;aspect-ratio:20/29;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,.72,.25,1)}
+.turned .rotor{transform:rotateY(180deg)}
+.rotor .idc,.badgeBack{position:absolute;inset:0;margin:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;touch-action:pan-y}
+.rotor .idc{transform:translateZ(.5px);cursor:pointer}
+.turnHint{position:absolute;bottom:6%;left:9%;width:82%;border-radius:3em;background:#d7f1e6;display:flex;gap:.4em;align-items:center;justify-content:center;font-size:1.46em;font-weight:700;height:2.7em}
+.turnHint b{font-size:1.35em}
+.badgeBack{transform:rotateY(180deg) translateZ(.5px);background:#f8fffc;font-size:calc(var(--bw)/20);border-radius:1.3em;box-shadow:0 1em 2em #001f1b55}
+.badgeBack button{border:0;cursor:pointer;position:absolute;display:block;background:transparent;color:#003d31;font:700 1em var(--it);padding:0;touch-action:pan-y}
+.returnBadge{inset:0;width:100%;height:100%}
+.returnBadge b,.returnBadge span:last-child{position:absolute;width:100%;left:0;top:10%;font-size:2em}
+.returnBadge span:last-child{top:auto;bottom:4%;font-size:1.56em}
+.scanBadge{width:82%;left:9%;top:20%}.scanBadge svg{display:block;width:100%}.scanBadge span{font-size:1.33em}
+.badgeBack button:focus-visible,.rotor .idc:focus-visible{outline:2px solid #98c000}
